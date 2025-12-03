@@ -46,7 +46,7 @@ The BACL framework consists of a Teacher-Student architecture utilizing a UNet b
 
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/YourUsername/BACL-Tooth-Segmentation.git
+    git clone https://github.com/XinghaiLuo/BACL-Tooth-Segmentation.git
     cd BACL-Tooth-Segmentation
     ```
 2.  Install dependencies:
