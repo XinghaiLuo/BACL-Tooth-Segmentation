@@ -1,0 +1,216 @@
+{
+    "seed": 42,
+    "data": {
+        "preprocess_path": "data/preprocess",
+        "output_path": "data/output",
+        "image_size": [
+            700,
+            360
+        ],
+        "val_ratio": 0.2,
+        "use_relative_paths": true
+    },
+    "model": {
+        "model_name": "Curriculum_Self_train",
+        "model_path": "model/Curriculum_Self_train.pth",
+        "model_type": "Curriculum_Self_train",
+        "model_params": {
+            "num_classes": 53,
+            "use_curriculum": false
+        }
+    },
+    "train": {
+        "num_classes": 53,
+        "base_lr": 0.001,
+        "batch_size": 6,
+        "labeled_batch_size": 3,
+        "save_interval": 200,
+        "val_interval": 200,
+        "max_iterations": 8000,
+        
+        "reweight_temperature": 2.0,
+        "cl_update_interval": 80,
+        "consistency_rampup": 4000,
+        "consistency_weight": 0.1,
+
+        "confidence_threshold": 0.9,
+        "enable_confidence_thresholding": false,
+
+        "use_curriculum": true,
+
+        "connectivity_weight": 0,
+        "unsup_connectivity_weight": 0.005,
+        "ema_decay": 0.99,
+        "boundary_weight": 0.1,
+        "early_stopping": {
+            "enabled": true,
+            "patience": 15,
+            "metric": "val_dice",
+            "min_delta": 0.001
+        },
+       
+        
+        "curriculum_learning": {
+            "enabled": true,
+            "tooth_difficulty_analysis": {
+                "standard_adult_teeth_range": [28, 32],
+                "deciduous_teeth_classes": [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52],
+                "permanent_teeth_classes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+                "pixel_threshold": 200
+            },
+            "scheduling": {
+                "schedule_type": "linear",
+                "initial_ratio": 0.2,
+                "final_ratio": 1.0,
+                "curriculum_epochs": 1000
+            },
+            "stage_transition": {
+                "criteria": "performance",
+                "stage1_performance_threshold": 0.35,
+                "stage1_min_epochs": 50,
+                "stage1_max_epochs": 500
+            },
+            "adaptive_control": {
+                "enabled": true,
+                "performance_window": 5,
+                "acceleration_threshold": 0.02,
+                "deceleration_threshold": -0.01,
+                "max_acceleration_factor": 1.5,
+                "max_deceleration_factor": 0.5
+            }
+        }
+    },
+    "logdir": "log/curriculum_self_train",
+    "data_split": {
+        "automatic": true,
+        "seed": 42,
+        "train": {
+            "labeled": [
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0006.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0006_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0013.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0013_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0012.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0012_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0016.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0016_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0010.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0010_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0026.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0026_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0030.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0030_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0022.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0022_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0017.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0017_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0028.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0028_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0002.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0002_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0014.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0014_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0019.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0019_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0003.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0003_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0018.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0018_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0029.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0029_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0005.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0005_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0025.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0025_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0008.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0008_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0009.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0009_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0024.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0024_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0001.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0001_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0004.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0004_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0021.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0021_Mask.npy"
+                ]
+            ]
+        },
+        "val": {
+            "labeled": [
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0020.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0020_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0015.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0015_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0011.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0011_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0027.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0027_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0023.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0023_Mask.npy"
+                ],
+                [
+                    "data/preprocess/label_image\\STS24_Train_Labeled_0007.npy",
+                    "data/preprocess/label_mask\\STS24_Train_Labeled_0007_Mask.npy"
+                ]
+            ]
+        }
+    }
+}
